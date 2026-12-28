@@ -10,8 +10,8 @@ An all-in-one **Jmix 3.1.1 / Java 21 / Spring Boot 4** showcase application base
   - **Telegram** (Bot API `sendMessage`)
   - **Slack** (Bot API `chat.postMessage` + Incoming Webhook modes)
   - **Max** (one-time deep-link generation, `X-Max-Bot-Api-Secret` webhook endpoint, plus a local webhook `/start` simulator button)
-- **[digitilius/jmix-sse](https://github.com/digitilius/jmix-sse)** (`0.1.0`) — persistent Server-Sent Events stream (`/petclinic/events`), bridged from `jmix-notify` via `InAppNotificationListener` for live inbox & unread badge updates.
-- **[digitilius/digitilius-llm-connection](https://github.com/digitilius/digitilius-llm-connection)** (`0.2.1`) — encrypted multi-provider LLM connection management (**Digitilius Add-ons -> LLM Connections**) and a **Generate AI Visit Summary** workflow on Visit Detail & Notification Playground that drafts a summary and dispatches it via `jmix-notify`.
+- **[digitilius/jmix-sse](https://github.com/digitilius/jmix-sse)** (`0.1.1`) — persistent Server-Sent Events stream (`/petclinic/events`), bridged from `jmix-notify` via `InAppNotificationListener` for live inbox & unread badge updates.
+- **[digitilius/digitilius-llm-connection](https://github.com/digitilius/digitilius-llm-connection)** (`0.2.2`) — encrypted multi-provider LLM connection management (**Digitilius Add-ons -> LLM Connections**) and a **Generate AI Visit Summary** workflow on Visit Detail & Notification Playground that drafts a summary and dispatches it via `jmix-notify`.
 
 > **Disclaimer:** Independent community demo, not affiliated with, endorsed by, or sponsored by Haulmont or the Jmix project.
 

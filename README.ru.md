@@ -10,8 +10,8 @@
   - **Telegram** (Bot API `sendMessage`)
   - **Slack** (Bot API `chat.postMessage` и Incoming Webhook)
   - **Max** (одноразовые ссылки привязки `https://max.ru/<bot>?start=<token>`, вебхук с проверкой `X-Max-Bot-Api-Secret` + кнопка локальной симуляции `/start`)
-- **[digitilius/jmix-sse](https://github.com/digitilius/jmix-sse)** (`0.1.0`) — поток Server-Sent Events (`/petclinic/events`), подключённый к `jmix-notify` через `InAppNotificationListener` для мгновенного обновления колокольчика и ящика.
-- **[digitilius/digitilius-llm-connection](https://github.com/digitilius/digitilius-llm-connection)** (`0.2.1`) — управление подключениями к LLM (**Digitilius Add-ons -> LLM Connections**) и кнопка **Generate AI Visit Summary** в карточке визита и на пульте уведомлений для генерации краткой сводки с последующей отправкой через `jmix-notify`.
+- **[digitilius/jmix-sse](https://github.com/digitilius/jmix-sse)** (`0.1.1`) — поток Server-Sent Events (`/petclinic/events`), подключённый к `jmix-notify` через `InAppNotificationListener` для мгновенного обновления колокольчика и ящика.
+- **[digitilius/digitilius-llm-connection](https://github.com/digitilius/digitilius-llm-connection)** (`0.2.2`) — управление подключениями к LLM (**Digitilius Add-ons -> LLM Connections**) и кнопка **Generate AI Visit Summary** в карточке визита и на пульте уведомлений для генерации краткой сводки с последующей отправкой через `jmix-notify`.
 
 > **Дисклеймер:** Независимое демо-приложение сообщества, не аффилированное с Haulmont или проектом Jmix и не спонсируемое ими.
 

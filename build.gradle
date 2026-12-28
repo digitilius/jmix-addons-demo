@@ -67,9 +67,9 @@ dependencies {
 
     // Digitilius Jmix 3.1.1 add-ons
     implementation 'com.digitilius:jmix-notify-starter:0.1.0'
-    implementation 'com.digitilius:jmix-sse-starter:0.1.0'
-    implementation 'online.digitilius:llm-connection-starter:0.2.1'
-    implementation 'online.digitilius:llm-connection-flowui-starter:0.2.1'
+    implementation 'com.digitilius:jmix-sse-starter:0.1.1'
+    implementation 'online.digitilius:llm-connection-starter:0.2.2'
+    implementation 'online.digitilius:llm-connection-flowui-starter:0.2.2'
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-mail'
