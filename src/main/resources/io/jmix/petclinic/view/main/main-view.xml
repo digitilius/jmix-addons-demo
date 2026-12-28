@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<mainView xmlns="http://jmix.io/schema/flowui/main-view"
+          title="msg://MainView.title">
+    <actions>
+        <action id="logoutAction" type="logout"
+                text="msg:///actions.logout.text"/>
+    </actions>
+    <facets>
+        <timer id="refreshMyVisitsBadge" delay="3000" autostart="true" repeating="true"/>
+    </facets>
+    <appLayout>
+        <navigationBar>
+            <header id="header" classNames="jmix-main-view-header">
+                <drawerToggle id="drawerToggle"
+                              classNames="jmix-main-view-drawer-toggle"
+                              themeNames="contrast"
+                              ariaLabel="msg://drawerToggle.ariaLabel"/>
+                <h1 id="viewTitle" classNames="jmix-main-view-title"/>
+
+                <hbox id="notifyHeaderBox" alignItems="CENTER" spacing="true" classNames="ms-auto me-s">
+                    <button id="inboxBellBtn" icon="BELL" text="Inbox" themeNames="tertiary-inline"/>
+                    <span id="unreadBadge" themeNames="badge pill primary small" text="0"/>
+                </hbox>
+
+                <userMenu id="userMenu"
+                          themeNames="tertiary" classNames="me-m">
+                    <items>
+                        <separator/>
+                        <actionItem id="substituteUserMenuItem"
+                                    themeNames="non-checkable">
+                            <action id="substituteUserAction" type="sec_userMenuSubstituteUser"/>
+                        </actionItem>
+                        <separator/>
+                        <actionItem id="logoutMenuItem" ref="logoutAction"
+                                    themeNames="non-checkable"/>
+                    </items>
+                </userMenu>
+            </header>
+        </navigationBar>
+        <drawerLayout>
+            <section id="section" classNames="jmix-main-view-section">
+                <hbox width="100%" spacing="true">
+                    <image id="applicationIcon" width="2em" resource="/petclinic/images/petclinic_logo.svg"
+                           classNames="ml-s"/>
+                    <h2 id="applicationTitle"
+                        classNames="jmix-main-view-application-title">
+                        <anchor id="baseLink"
+                                href="."
+                                text="msg://applicationTitle.text"
+                                classNames="jmix-main-view-application-title-base-link"/>
+                    </h2>
+                </hbox>
+                <nav id="navigation"
+                     classNames="jmix-main-view-navigation"
+                     ariaLabel="msg://navigation.ariaLabel">
+                    <listMenu id="menu"/>
+                </nav>
+            </section>
+        </drawerLayout>
+        <initialLayout>
+            <vbox alignItems="CENTER" height="100%" width="100%">
+                <image resource="images/petclinic_logo_with_slogan.svg" classNames="login-image" maxWidth="50%"/>
+            </vbox>
+        </initialLayout>
+    </appLayout>
+</mainView>

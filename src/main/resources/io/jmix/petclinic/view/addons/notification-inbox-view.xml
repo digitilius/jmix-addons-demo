@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Notification Inbox">
+    <layout>
+        <hbox width="100%" alignItems="CENTER" spacing="true">
+            <checkbox id="unreadOnlyCheckbox" label="Unread only"/>
+            <button id="markReadBtn" text="Mark selected as read" icon="CHECK"/>
+            <button id="markAllReadBtn" text="Mark all as read" icon="CHECK_CIRCLE"/>
+            <button id="refreshBtn" text="Refresh" icon="REFRESH"/>
+            <span id="statusBadge" themeNames="badge pill"/>
+        </hbox>
+        <vbox id="gridContainer" width="100%" height="100%" padding="false"/>
+    </layout>
+</view>

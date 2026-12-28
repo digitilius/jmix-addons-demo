@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout jmix-addons-demo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Checkout jmix-notify
+        uses: actions/checkout@v4
+        with:
+          repository: digitilius/jmix-notify
+          path: .addons-cache/jmix-notify
+
+      - name: Checkout jmix-sse
+        uses: actions/checkout@v4
+        with:
+          repository: digitilius/jmix-sse
+          path: .addons-cache/jmix-sse
+
+      - name: Checkout digitilius-llm-connection
+        uses: actions/checkout@v4
+        with:
+          repository: digitilius/digitilius-llm-connection
+          path: .addons-cache/digitilius-llm-connection
+
+      - name: Publish add-ons to mavenLocal
+        run: |
+          (cd .addons-cache/jmix-notify && chmod +x gradlew && ./gradlew publishToMavenLocal -x test --no-daemon)
+          (cd .addons-cache/jmix-sse && chmod +x gradlew && ./gradlew publishToMavenLocal -x test --no-daemon)
+          (cd .addons-cache/digitilius-llm-connection && chmod +x gradlew && ./gradlew publishToMavenLocal -x test --no-daemon)
+
+      - name: Build and test jmix-addons-demo
+        run: |
+          chmod +x gradlew
+          ./gradlew clean build --no-daemon

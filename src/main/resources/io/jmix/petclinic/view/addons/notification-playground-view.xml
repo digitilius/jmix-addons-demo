@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Notification Playground">
+    <layout>
+        <formLayout width="100%">
+            <comboBox id="recipientField" label="Recipient (Petclinic User)" required="true"/>
+            <comboBox id="eventTypeField" label="Event Type / FreeMarker Template" required="true"/>
+            <textField id="subjectField" label="Subject / Title" colspan="2"/>
+            <comboBox id="visitField" label="Visit (optional, for AI summary)"/>
+            <button id="generateAiSummaryBtn" text="Generate AI Visit Summary (LLM)" icon="MAGIC"/>
+            <textArea id="messageField" label="Message / Notes" height="9em" colspan="2"/>
+            <textField id="idempotencyKeyField" label="Idempotency Key (optional — reuse to test deduplication)" colspan="2"/>
+        </formLayout>
+        <hbox spacing="true" alignItems="CENTER">
+            <checkbox id="chInApp" label="in-app" value="true"/>
+            <checkbox id="chEmail" label="email (Mailpit)" value="true"/>
+            <checkbox id="chTelegram" label="telegram" value="false"/>
+            <checkbox id="chSlack" label="slack" value="false"/>
+            <checkbox id="chMax" label="max" value="false"/>
+            <button id="selectAllChannelsBtn" text="Select all 5 channels"/>
+        </hbox>
+        <hbox spacing="true" alignItems="CENTER">
+            <button id="sendBtn" text="Send Notification" themeNames="primary" icon="PAPERPLANE"/>
+            <span id="resultLabel"/>
+        </hbox>
+    </layout>
+</view>

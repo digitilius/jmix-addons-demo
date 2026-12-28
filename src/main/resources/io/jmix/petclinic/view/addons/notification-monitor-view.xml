@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Outbox &amp; Deliveries Monitor">
+    <data>
+        <collection id="deliveriesDc" class="com.digitilius.jmixnotify.entity.NotifyDelivery">
+            <fetchPlan extends="_base"/>
+            <loader id="deliveriesDl">
+                <query>
+                    <![CDATA[select e from jntf_NotifyDelivery e order by e.createdAt desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <hbox width="100%" alignItems="CENTER" spacing="true">
+            <button id="refreshBtn" text="Refresh" icon="REFRESH"/>
+            <span id="summarySpan" themeNames="badge pill"/>
+        </hbox>
+        <dataGrid id="deliveriesDataGrid" dataContainer="deliveriesDc" width="100%" height="100%">
+            <columns>
+                <column property="createdAt" header="Created"/>
+                <column property="eventType" header="Event"/>
+                <column property="channelId" header="Channel"/>
+                <column property="recipientId" header="Recipient"/>
+                <column property="recipientAddress" header="Address"/>
+                <column property="status" header="Status"/>
+                <column property="attemptCount" header="Attempts"/>
+                <column property="lastError" header="Last Error"/>
+                <column property="sentAt" header="Sent At"/>
+            </columns>
+        </dataGrid>
+    </layout>
+</view>

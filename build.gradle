@@ -1,0 +1,108 @@
+plugins {
+    id 'io.jmix' version '3.1.1'
+    id 'java'
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.4.1'
+}
+
+apply plugin: 'org.springframework.boot'
+apply plugin: 'com.vaadin'
+
+jmix {
+    bomVersion = '3.1.1'
+    projectId = 'petclinic'
+}
+
+group = 'com.digitilius'
+version = '0.1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+def gprUser = findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
+def gprKey = findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {
+        url = 'https://global.repo.jmix.io/repository/public'
+    }
+    if (gprUser && gprKey) {
+        ['jmix-notify', 'jmix-sse', 'digitilius-llm-connection'].each { repoName ->
+            maven {
+                url = uri("https://maven.pkg.github.com/digitilius/${repoName}")
+                credentials {
+                    username = gprUser
+                    password = gprKey
+                }
+            }
+        }
+    }
+}
+
+vaadin {
+    optimizeBundle = false
+    productionMode = false
+}
+
+dependencies {
+    implementation 'io.jmix.core:jmix-core-starter'
+    implementation 'io.jmix.data:jmix-eclipselink-starter'
+    implementation 'io.jmix.security:jmix-security-starter'
+    implementation 'io.jmix.security:jmix-security-flowui-starter'
+    implementation 'io.jmix.security:jmix-security-data-starter'
+    implementation 'io.jmix.localfs:jmix-localfs-starter'
+    implementation 'io.jmix.flowui:jmix-flowui-starter'
+    implementation 'io.jmix.flowui:jmix-flowui-data-starter'
+    implementation 'io.jmix.flowui:jmix-flowui-themes'
+    implementation 'io.jmix.datatools:jmix-datatools-starter'
+    implementation 'io.jmix.datatools:jmix-datatools-flowui-starter'
+    implementation 'io.jmix.fullcalendar:jmix-fullcalendar-flowui-starter'
+    implementation 'io.jmix.gridexport:jmix-gridexport-flowui-starter'
+
+    implementation 'io.jmix.flowui:jmix-flowui-kit'
+
+    // Digitilius Jmix 3.1.1 add-ons
+    implementation 'com.digitilius:jmix-notify-starter:0.1.0'
+    implementation 'com.digitilius:jmix-sse-starter:0.1.0'
+    implementation 'online.digitilius:llm-connection-starter:0.2.1'
+    implementation 'online.digitilius:llm-connection-flowui-starter:0.2.1'
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+    runtimeOnly 'org.hsqldb:hsqldb'
+
+    testImplementation('org.springframework.boot:spring-boot-starter-test') {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+    }
+    testImplementation 'io.jmix.flowui:jmix-flowui-test-assist'
+
+    implementation 'org.apache.commons:commons-dbcp2'
+    implementation 'com.vaadin:vaadin-dev'
+}
+
+configurations.implementation {
+    exclude group: 'com.vaadin', module: 'hilla'
+    exclude group: 'com.vaadin', module: 'hilla-dev'
+    exclude group: 'com.vaadin', module: 'copilot'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+idea {
+    module {
+        excludeDirs.addAll(files '.jmix', 'node_modules', 'src/main/frontend/generated/', 'src/main/bundles')
+    }
+}
+
+bootBuildImage {
+    if (rootProject.hasProperty('jmixDockerTag')) {
+        imageName = rootProject['jmixDockerTag']
+    }
+}

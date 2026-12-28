@@ -1,0 +1,12 @@
+rootProject.name = 'jmix-addons-demo'
+
+// Optional Gradle composite builds for local add-on development:
+//   ./gradlew bootRun -PjmixNotifyDir=../jmix-notify -PjmixSseDir=../jmix-sse -PllmConnectionDir=../digitilius-llm-connection
+['jmixNotifyDir', 'jmixSseDir', 'llmConnectionDir'].each { prop ->
+    if (providers.gradleProperty(prop).isPresent()) {
+        def dir = file(providers.gradleProperty(prop).get())
+        if (dir.exists()) {
+            includeBuild(dir)
+        }
+    }
+}

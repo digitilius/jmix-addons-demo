@@ -1,0 +1,12 @@
+.gradle
+build/
+out/
+.jmix/
+.addons-cache/
+.env
+node_modules/
+src/main/frontend/generated/
+src/main/bundles/
+*.iml
+.idea/
+.DS_Store

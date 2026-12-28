@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Notification Preferences &amp; Channels">
+    <layout>
+        <h3 id="userHeader"/>
+
+        <details summaryText="1. Channel Opt-out Preferences" opened="true" width="100%">
+            <hbox spacing="true" alignItems="BASELINE">
+                <comboBox id="prefEventTypeField" label="Event Type"/>
+                <checkbox id="prefInApp" label="in-app"/>
+                <checkbox id="prefEmail" label="email"/>
+                <checkbox id="prefTelegram" label="telegram"/>
+                <checkbox id="prefSlack" label="slack"/>
+                <checkbox id="prefMax" label="max"/>
+                <button id="savePrefsBtn" text="Save Preferences" themeNames="primary"/>
+            </hbox>
+        </details>
+
+        <details summaryText="2. Quiet Hours (delays external channels, in-app stays immediate)" opened="true" width="100%">
+            <hbox spacing="true" alignItems="BASELINE">
+                <checkbox id="quietEnabledCheckbox" label="Enable quiet hours"/>
+                <comboBox id="quietZoneField" label="Timezone (IANA)"/>
+                <timePicker id="quietStartField" label="Start"/>
+                <timePicker id="quietEndField" label="End"/>
+                <button id="saveQuietHoursBtn" text="Save Quiet Hours" themeNames="primary"/>
+            </hbox>
+        </details>
+
+        <details summaryText="3. External Channel Bindings (Telegram, Slack, Max)" opened="true" width="100%">
+            <vbox spacing="true" width="100%" padding="false">
+                <hbox spacing="true" alignItems="BASELINE" width="100%">
+                    <textField id="telegramChatIdField" label="Telegram chat_id" placeholder="e.g. 123456789" width="24em"/>
+                    <button id="saveTelegramBtn" text="Save Telegram"/>
+                    <button id="unbindTelegramBtn" text="Unbind"/>
+                </hbox>
+                <hbox spacing="true" alignItems="BASELINE" width="100%">
+                    <textField id="slackAddressField" label="Slack Channel/User ID (C.../U...) or Incoming Webhook URL"
+                               placeholder="C0123456789 or https://hooks.slack.com/services/..." width="34em"/>
+                    <button id="saveSlackBtn" text="Save Slack"/>
+                    <button id="unbindSlackBtn" text="Unbind"/>
+                </hbox>
+                <hbox spacing="true" alignItems="BASELINE" width="100%">
+                    <textField id="maxAddressField" label="Linked Max user_id" readOnly="true" width="18em"/>
+                    <button id="generateMaxLinkBtn" text="Generate One-Time Link" icon="LINK"/>
+                    <button id="unbindMaxBtn" text="Unbind Max"/>
+                </hbox>
+                <hbox spacing="true" alignItems="BASELINE" width="100%">
+                    <textField id="maxDeepLinkField" label="One-time Max Deep Link" readOnly="true" width="30em"/>
+                    <textField id="maxSimUserIdField" label="Simulated Max user_id" value="max-demo-user-1001" width="16em"/>
+                    <button id="simulateMaxWebhookBtn" text="Simulate Max webhook /start" themeNames="success"/>
+                </hbox>
+            </vbox>
+        </details>
+    </layout>
+</view>
